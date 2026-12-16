@@ -26,8 +26,8 @@ def import_users():
         with csv_path.open(newline="", encoding="utf-8") as csv_file:
             for row in csv.DictReader(csv_file):
                 rows_read += 1
-                name = row["name"].strip()
-                email = row["email"].strip().lower()
+                name = (row.get("name") or "").strip()
+                email = (row.get("email") or "").strip().lower()
 
                 if not name or "@" not in email:
                     rows_skipped += 1

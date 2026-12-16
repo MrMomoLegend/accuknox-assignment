@@ -1,4 +1,3 @@
-import json
 import sqlite3
 from pathlib import Path
 
@@ -14,6 +13,8 @@ def fetch_books():
     books = []
     for doc in docs:
         title = doc.get("title")
+        if title is None:
+            continue
         authors = doc.get("author_name", [])
         author = ", ".join(authors) if authors else "Unknown"
         year = doc.get("first_publish_year")
